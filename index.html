@@ -535,6 +535,10 @@
       transform: translateY(0) rotateX(0deg) scale(1);
     }
 
+    .letter-card.tilting {
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
     /* Viền ánh kim chạy dọc cạnh trên thẻ thư */
     .card-top-beam {
       position: absolute;
@@ -847,15 +851,15 @@
       <div class="start-badge">✨ Special Day • 15th ✨</div>
       <div class="start-title">Có một điều bất ngờ nhỏ...</div>
       <div class="start-sub">Bật loa lên một chút rồi bấm nút bên dưới nha!</div>
-      <button class="start-btn" id="startBtn">Ấn dô đây nèee</button>
+      <button class="start-btn" type="button" id="startBtn">Ấn dô đây nèee</button>
     </div>
   </div>
 
   <!-- =======================================================================
-       2. ĐĨA NHẠC VINYL GÓC TRÊN BÊN TRÁI (TỰ NHẬN FILE nhac.mp3 TRÊN GITHUB)
+       2. ĐĨA NHẠC VINYL GÓC TRÊN BÊN TRÁI (TỰ NHẬN FILE nhac.m4a / nhac.mp3 TRÊN GITHUB)
        ======================================================================= -->
   <div class="music-widget" id="musicWidget">
-    <div class="vinyl-box" id="vinylToggle" title="Bấm để Tạm dừng / Phát tiếp">
+    <div class="vinyl-box" id="vinylToggle" role="button" tabindex="0" aria-label="Phát hoặc tạm dừng nhạc" title="Bấm để Tạm dừng / Phát tiếp">
       <div class="vinyl-disc" id="vinylDisc"></div>
       <div class="tonearm" id="tonearm"></div>
     </div>
@@ -876,14 +880,17 @@
       </div>
 
       <div class="music-controls-row">
-        <span id="audioTimeLabel">02:35 / 05:32</span>
-        <button class="mini-btn" id="rewind235Btn" title="Quay lại đoạn 02:35">↺ 2:35</button>
+        <span id="audioTimeLabel">02:35 / 04:53</span>
+        <button class="mini-btn" type="button" id="rewind235Btn" title="Quay lại đoạn 02:35">↺ 2:35</button>
       </div>
     </div>
   </div>
 
-  <!-- File nhạc đặt cùng thư mục với index.html trên GitHub (tên file: nhac.mp3) -->
-  <audio id="bgMusic" src="nhac.mp3" preload="auto" playsinline></audio>
+  <!-- Đặt file nhac.m4a (hoặc nhac.mp3) cùng thư mục với index.html trên GitHub -->
+  <audio id="bgMusic" preload="auto" playsinline>
+    <source src="./nhac.m4a" type="audio/mp4" />
+    <source src="./nhac.mp3" type="audio/mpeg" />
+  </audio>
 
   <!-- =======================================================================
        3. MÀN HÌNH ĐÈN LED MA TRẬN TOÀN MÀN HÌNH
@@ -893,8 +900,8 @@
   <!-- =======================================================================
        4. NÚT "MỞ THƯ" BÊN PHẢI (TRƯỢT RA SAU KHI CHẠY XONG 25s HOẠT ẢNH)
        ======================================================================= -->
-  <button class="open-letter-btn" id="openLetterBtn" aria-label="Mở thư">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <button class="open-letter-btn" type="button" id="openLetterBtn" aria-label="Mở thư">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="2" y="4" width="20" height="16" rx="3" />
       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </svg>
@@ -904,7 +911,7 @@
   <!-- =======================================================================
        5. MODAL BỨC THƯ GLASSMORPHISM 3D & CHẠY CHỮ TỪNG KÝ TỰ
        ======================================================================= -->
-  <div class="letter-modal" id="letterModal">
+  <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-label="Thư chúc mừng sinh nhật">
     <canvas id="letterBokehCanvas"></canvas>
 
     <div class="letter-perspective">
@@ -917,14 +924,14 @@
 
         <!-- Nút chạy lại chữ & nút đóng thư -->
         <div class="letter-actions">
-          <button class="letter-icon-btn" id="replayLetterBtn" title="Chạy lại chữ">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button class="letter-icon-btn" type="button" id="replayLetterBtn" aria-label="Chạy lại chữ" title="Chạy lại chữ">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
               <path d="M3 3v5h5" />
             </svg>
           </button>
-          <button class="letter-icon-btn close-btn" id="closeLetterBtn" title="Đóng thư">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <button class="letter-icon-btn close-btn" type="button" id="closeLetterBtn" aria-label="Đóng thư" title="Đóng thư">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18" />
               <path d="m6 6 12 12" />
             </svg>
@@ -974,8 +981,9 @@
     // =========================================================================
     // 0. KHAI BÁO BIẾN HỆ THỐNG, DOM & BẢNG MÀU MA TRẬN LED
     // =========================================================================
-    const START_SEEK_SEC = 155; // 02 phút 35 giây = 155 giây
-    const ANIM_DURATION = 25;   // Thời lượng hoạt ảnh LED (25 giây)
+    const START_SEEK_SEC = 155;       // 02 phút 35 giây = 155 giây
+    const DEFAULT_DURATION_SEC = 293; // 04:53 (thời lượng thực của nhac.m4a)
+    const ANIM_DURATION = 25;         // Thời lượng hoạt ảnh LED (25 giây)
 
     const SENDER_TEXT = 'NGƯỜI GỬI: MINH LONG';
     const RECIPIENT_TEXT = 'GỬI ĐẾN: LIÊU THUẬN PHÁT';
@@ -1011,11 +1019,13 @@
     const bgMusic = document.getElementById('bgMusic');
 
     const mainCanvas = document.getElementById('ledCanvas');
-    const mainCtx = mainCanvas.getContext('2d');
+    const mainCtx = mainCanvas.getContext('2d', { alpha: false });
     const offCanvas = document.createElement('canvas');
     const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
     const glowCanvas = document.createElement('canvas');
     const glowCtx = glowCanvas.getContext('2d');
+    const bgGridCanvas = document.createElement('canvas');
+    const bgGridCtx = bgGridCanvas.getContext('2d', { alpha: false });
 
     const openLetterBtn = document.getElementById('openLetterBtn');
     const letterModal = document.getElementById('letterModal');
@@ -1039,16 +1049,19 @@
     let letterButtonShown = false;
 
     let audioReady = false;
-    let hasSeekedInitial = false;
-    let triedBlobFallback = false;
+    let audioLoadFailed = false;
+    let pendingSeekSec = null;
+    let needsFadeIn = false;
     let volumeFadeRaf = null;
 
-    let COLS = 180;
+    let COLS = 186;
     let ROWS = 126;
     let cellSize = 5;
     let ledRadius = 2.1;
     let offsetX = 0;
     let offsetY = 0;
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
 
     let confettiParticles = [];
     let fireworks = [];
@@ -1056,7 +1069,7 @@
     let lastFireworkLaunch = 0;
 
     // =========================================================================
-    // 1. XỬ LÝ ÂM THANH TRỰC TIẾP (PHÁT NGAY KHI CLICK & FADE-IN MƯỢT 3.5s)
+    // 1. XỬ LÝ ÂM THANH TRỰC TIẾP (PHÁT nhac.m4a / nhac.mp3 & FADE-IN MƯỢT 3.5s)
     // =========================================================================
     function smoothFadeInVolume(durationMs = 3500) {
       if (volumeFadeRaf) cancelAnimationFrame(volumeFadeRaf);
@@ -1078,84 +1091,57 @@
       volumeFadeRaf = requestAnimationFrame(step);
     }
 
-    function seekToStartMarker(seekSeconds) {
+    function applyPendingSeek() {
+      if (pendingSeekSec === null) return false;
       try {
-        if (isFinite(bgMusic.duration) && bgMusic.duration > seekSeconds) {
-          bgMusic.currentTime = seekSeconds;
-          hasSeekedInitial = true;
-        } else if (!isFinite(bgMusic.duration)) {
-          bgMusic.currentTime = seekSeconds;
+        if (isFinite(bgMusic.duration) && bgMusic.duration > 0) {
+          const target = bgMusic.duration > pendingSeekSec ? pendingSeekSec : 0;
+          bgMusic.currentTime = target;
+          pendingSeekSec = null;
+          return true;
         }
       } catch (err) {}
-    }
-
-    // Dự phòng riêng cho Safari/iOS nếu file nhac.mp3 gốc là đuôi .m4a đổi tên
-    async function fallbackLoadAsM4ABlob(seekSeconds = START_SEEK_SEC) {
-      if (triedBlobFallback) return;
-      triedBlobFallback = true;
-      try {
-        audioTimeLabel.textContent = 'Đang tải...';
-        const res = await fetch('nhac.mp3');
-        if (!res.ok) {
-          audioTimeLabel.textContent = 'Chưa có nhạc';
-          return;
-        }
-        const buf = await res.arrayBuffer();
-        const header = new Uint8Array(buf.slice(0, 12));
-        const isM4A =
-          header[4] === 0x66 &&
-          header[5] === 0x74 &&
-          header[6] === 0x79 &&
-          header[7] === 0x70;
-        const blob = new Blob([buf], { type: isM4A ? 'audio/mp4' : 'audio/mpeg' });
-        bgMusic.src = URL.createObjectURL(blob);
-        bgMusic.load();
-
-        bgMusic.addEventListener(
-          'loadedmetadata',
-          () => {
-            seekToStartMarker(seekSeconds);
-            smoothFadeInVolume(3500);
-            bgMusic.play().catch(() => {});
-          },
-          { once: true }
-        );
-      } catch (err) {
-        audioTimeLabel.textContent = 'Chưa có nhạc';
-      }
+      return false;
     }
 
     function startMusicWithSmoothFade(seekSeconds = START_SEEK_SEC) {
       bgMusic.loop = false;
       bgMusic.muted = false;
-      hasSeekedInitial = false;
+      audioLoadFailed = false;
+      pendingSeekSec = seekSeconds;
+      needsFadeIn = true;
 
-      if (bgMusic.readyState >= 1) {
-        seekToStartMarker(seekSeconds);
-      } else {
-        audioTimeLabel.textContent = 'Đang tải...';
-        bgMusic.addEventListener(
-          'loadedmetadata',
-          () => {
-            seekToStartMarker(seekSeconds);
-          },
-          { once: true }
-        );
+      if (bgMusic.error || bgMusic.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        bgMusic.load();
       }
 
-      smoothFadeInVolume(3500);
+      if (bgMusic.readyState >= 1) {
+        applyPendingSeek();
+      } else {
+        audioTimeLabel.textContent = 'Đang tải nhạc...';
+      }
+
+      try {
+        bgMusic.volume = 0.02;
+      } catch (e) {}
 
       const playPromise = bgMusic.play();
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
             audioReady = true;
-            if (!hasSeekedInitial) seekToStartMarker(seekSeconds);
+            applyPendingSeek();
+            if (needsFadeIn && !bgMusic.paused && bgMusic.readyState >= 2) {
+              needsFadeIn = false;
+              smoothFadeInVolume(3500);
+            }
             setMusicVisualState(true);
           })
           .catch(() => {
             setMusicVisualState(false);
-            audioTimeLabel.textContent = 'Chạm đĩa bật nhạc';
+            audioTimeLabel.textContent = audioLoadFailed
+              ? 'Thiếu file nhac.m4a'
+              : 'Chạm đĩa bật nhạc';
           });
       }
     }
@@ -1172,10 +1158,26 @@
       }
     }
 
+    bgMusic.addEventListener('loadedmetadata', () => {
+      audioLoadFailed = false;
+      applyPendingSeek();
+      const dur = isFinite(bgMusic.duration) && bgMusic.duration > 0 ? bgMusic.duration : DEFAULT_DURATION_SEC;
+      const cur = bgMusic.currentTime || 0;
+      seekFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+      audioTimeLabel.textContent = `${formatMMSS(cur)} / ${formatMMSS(dur)}`;
+    });
+
+    bgMusic.addEventListener('canplay', () => {
+      applyPendingSeek();
+    });
+
     bgMusic.addEventListener('playing', () => {
       audioReady = true;
-      if (!hasSeekedInitial && isFinite(bgMusic.duration) && bgMusic.duration > START_SEEK_SEC) {
-        seekToStartMarker(START_SEEK_SEC);
+      audioLoadFailed = false;
+      applyPendingSeek();
+      if (needsFadeIn) {
+        needsFadeIn = false;
+        smoothFadeInVolume(3500);
       }
       setMusicVisualState(true);
     });
@@ -1184,21 +1186,42 @@
       setMusicVisualState(false);
     });
 
-    bgMusic.addEventListener('error', () => {
-      fallbackLoadAsM4ABlob(START_SEEK_SEC);
-    });
+    // Bắt lỗi khi tất cả <source> (nhac.m4a & nhac.mp3) đều không tải được
+    const audioSources = bgMusic.querySelectorAll('source');
+    const lastAudioSource = audioSources[audioSources.length - 1];
+    if (lastAudioSource) {
+      lastAudioSource.addEventListener('error', () => {
+        audioLoadFailed = true;
+        audioReady = false;
+        setMusicVisualState(false);
+        audioTimeLabel.textContent = 'Thiếu file nhac.m4a';
+      });
+    }
 
-    vinylToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
+    function toggleVinylPlayback() {
       if (bgMusic.paused) {
-        if (!audioReady && bgMusic.currentTime < 1) {
+        if (!audioReady || audioLoadFailed) {
           startMusicWithSmoothFade(START_SEEK_SEC);
         } else {
-          bgMusic.play().then(() => setMusicVisualState(true)).catch(() => {});
+          bgMusic.play().then(() => setMusicVisualState(true)).catch(() => {
+            audioTimeLabel.textContent = 'Chạm đĩa bật nhạc';
+          });
         }
       } else {
         bgMusic.pause();
         setMusicVisualState(false);
+      }
+    }
+
+    vinylToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleVinylPlayback();
+    });
+
+    vinylToggle.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleVinylPlayback();
       }
     });
 
@@ -1212,9 +1235,10 @@
     function seekByClientX(clientX) {
       const rect = seekWrap.getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      const dur = isFinite(bgMusic.duration) && bgMusic.duration > 0 ? bgMusic.duration : 332;
+      const dur = isFinite(bgMusic.duration) && bgMusic.duration > 0 ? bgMusic.duration : DEFAULT_DURATION_SEC;
       seekFill.style.width = `${ratio * 100}%`;
       if (isFinite(bgMusic.duration) && bgMusic.duration > 0) {
+        pendingSeekSec = null;
         bgMusic.currentTime = ratio * bgMusic.duration;
       }
       audioTimeLabel.textContent = `${formatMMSS(ratio * dur)} / ${formatMMSS(dur)}`;
@@ -1254,7 +1278,7 @@
     bgMusic.addEventListener('timeupdate', () => {
       if (isSeeking) return;
       const cur = bgMusic.currentTime || 0;
-      const dur = isFinite(bgMusic.duration) && bgMusic.duration > 0 ? bgMusic.duration : 332;
+      const dur = isFinite(bgMusic.duration) && bgMusic.duration > 0 ? bgMusic.duration : DEFAULT_DURATION_SEC;
       const pct = Math.min(100, (cur / dur) * 100);
       seekFill.style.width = `${pct}%`;
       audioTimeLabel.textContent = `${formatMMSS(cur)} / ${formatMMSS(dur)}`;
@@ -1306,19 +1330,45 @@
       return clamp01((elapsed - startSec) / (endSec - startSec));
     }
 
+    function rebuildUnlitGridCache(dpr) {
+      bgGridCanvas.width = Math.floor(viewW * dpr);
+      bgGridCanvas.height = Math.floor(viewH * dpr);
+      bgGridCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      bgGridCtx.fillStyle = PALETTE.bg;
+      bgGridCtx.fillRect(0, 0, viewW, viewH);
+
+      const unlitR = ledRadius * 0.86;
+      bgGridCtx.fillStyle = PALETTE.unlitLed;
+      bgGridCtx.beginPath();
+      for (let row = 0; row < ROWS; row++) {
+        const cy = offsetY + (row + 0.5) * cellSize;
+        for (let col = 0; col < COLS; col++) {
+          const cx = offsetX + (col + 0.5) * cellSize;
+          bgGridCtx.moveTo(cx + unlitR, cy);
+          bgGridCtx.arc(cx, cy, unlitR, 0, Math.PI * 2);
+        }
+      }
+      bgGridCtx.fill();
+    }
+
     function resizeLayout() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
 
-      mainCanvas.width = w * dpr;
-      mainCanvas.height = h * dpr;
+      mainCanvas.width = Math.floor(viewW * dpr);
+      mainCanvas.height = Math.floor(viewH * dpr);
       mainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // Tỷ lệ lưới ma trận tối ưu cho cả màn hình dọc điện thoại và ngang máy tính
-      if (w < 640) {
+      const isPortraitMobile = viewW < 640 && viewH > viewW;
+      if (isPortraitMobile) {
+        COLS = 136;
+        ROWS = 140;
+      } else if (viewW < 640) {
         COLS = 152;
-        ROWS = 128;
+        ROWS = 120;
       } else {
         COLS = 186;
         ROWS = 126;
@@ -1326,15 +1376,18 @@
 
       offCanvas.width = COLS;
       offCanvas.height = ROWS;
-      glowCanvas.width = COLS;
-      glowCanvas.height = ROWS;
+      // Glow buffer độ phân giải 1/2 giúp hiệu ứng tỏa sáng mềm và nhẹ hơn gấp 4 lần
+      glowCanvas.width = Math.max(1, Math.round(COLS * 0.5));
+      glowCanvas.height = Math.max(1, Math.round(ROWS * 0.5));
 
-      const paddingX = w < 640 ? 12 : 36;
-      const paddingY = w < 640 ? 20 : 28;
-      cellSize = Math.min((w - paddingX * 2) / COLS, (h - paddingY * 2) / ROWS);
+      const paddingX = isPortraitMobile ? 6 : viewW < 640 ? 12 : 36;
+      const paddingY = isPortraitMobile ? 12 : viewW < 640 ? 18 : 28;
+      cellSize = Math.min((viewW - paddingX * 2) / COLS, (viewH - paddingY * 2) / ROWS);
       ledRadius = Math.max(1.35, cellSize * 0.42);
-      offsetX = (w - COLS * cellSize) / 2;
-      offsetY = (h - ROWS * cellSize) / 2;
+      offsetX = (viewW - COLS * cellSize) / 2;
+      offsetY = (viewH - ROWS * cellSize) / 2;
+
+      rebuildUnlitGridCache(dpr);
     }
 
     // Khởi tạo các chấm kim tuyến rơi nhẹ quanh màn hình
@@ -1974,66 +2027,88 @@
       ctx.restore();
     }
 
-    // Quét điểm ảnh từ offCanvas và dựng lưới bóng đèn LED phát sáng lên mainCanvas
+    // Quét điểm ảnh từ offCanvas và dựng lưới bóng đèn LED phát sáng lên mainCanvas (đã tối ưu batch + cache nền)
+    const supportsCanvasFilter = typeof glowCtx.filter === 'string';
     function renderLEDMatrix() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      // 1. Vẽ toàn bộ nền + ~23.000 bóng LED tắt bằng 1 lệnh drawImage duy nhất từ cache
+      mainCtx.drawImage(bgGridCanvas, 0, 0, viewW, viewH);
 
-      mainCtx.fillStyle = PALETTE.bg;
-      mainCtx.fillRect(0, 0, w, h);
-
-      // Tạo lớp phát quang mềm từ ảnh gốc
-      glowCtx.clearRect(0, 0, COLS, ROWS);
-      glowCtx.filter = 'blur(3.2px)';
-      glowCtx.drawImage(offCanvas, 0, 0);
-      glowCtx.filter = 'none';
+      // 2. Tạo lớp phát quang mềm từ ảnh gốc (downscale 50% giúp nhẹ hơn nhiều trên mobile)
+      const gw = glowCanvas.width;
+      const gh = glowCanvas.height;
+      glowCtx.clearRect(0, 0, gw, gh);
+      if (supportsCanvasFilter) {
+        glowCtx.filter = 'blur(2.2px)';
+      }
+      glowCtx.imageSmoothingEnabled = true;
+      glowCtx.drawImage(offCanvas, 0, 0, gw, gh);
+      if (supportsCanvasFilter) {
+        glowCtx.filter = 'none';
+      }
 
       mainCtx.save();
       mainCtx.globalCompositeOperation = 'lighter';
-      mainCtx.globalAlpha = 0.48;
+      mainCtx.globalAlpha = 0.5;
+      mainCtx.imageSmoothingEnabled = true;
       mainCtx.drawImage(glowCanvas, offsetX, offsetY, COLS * cellSize, ROWS * cellSize);
       mainCtx.restore();
 
+      // 3. Chỉ duyệt vẽ các bóng LED đang sáng & gom toàn bộ chấm tâm sáng vào 1 lần fill
       const imgData = offCtx.getImageData(0, 0, COLS, ROWS).data;
+      const drawHighlights = ledRadius >= 1.9;
+      const highlightCoords = drawHighlights ? [] : null;
+      const twoPi = Math.PI * 2;
 
       for (let row = 0; row < ROWS; row++) {
         const cy = offsetY + (row + 0.5) * cellSize;
+        const rowOffset = row * COLS;
         for (let col = 0; col < COLS; col++) {
-          const idx = (row * COLS + col) * 4;
+          const idx = (rowOffset + col) * 4;
           const r = imgData[idx];
           const g = imgData[idx + 1];
           const b = imgData[idx + 2];
-          const cx = offsetX + (col + 0.5) * cellSize;
 
           const brightness = r + g + b;
-          if (brightness < 26) {
-            // Bóng LED tắt tạo chiều sâu ma trận
-            mainCtx.fillStyle = PALETTE.unlitLed;
-            mainCtx.beginPath();
-            mainCtx.arc(cx, cy, ledRadius * 0.86, 0, Math.PI * 2);
-            mainCtx.fill();
-          } else {
-            // Bóng LED sáng rực màu
-            mainCtx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-            mainCtx.beginPath();
-            mainCtx.arc(cx, cy, ledRadius, 0, Math.PI * 2);
-            mainCtx.fill();
+          if (brightness < 26) continue;
 
-            // Chấm tâm bóng đèn sáng nhẹ cho cảm giác LED thật
-            if (brightness > 420 && ledRadius >= 1.9) {
-              mainCtx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-              mainCtx.beginPath();
-              mainCtx.arc(cx - ledRadius * 0.22, cy - ledRadius * 0.22, ledRadius * 0.34, 0, Math.PI * 2);
-              mainCtx.fill();
-            }
+          const cx = offsetX + (col + 0.5) * cellSize;
+          mainCtx.fillStyle = `rgb(${r},${g},${b})`;
+          mainCtx.beginPath();
+          mainCtx.arc(cx, cy, ledRadius, 0, twoPi);
+          mainCtx.fill();
+
+          if (drawHighlights && brightness > 420) {
+            highlightCoords.push(cx, cy);
           }
         }
+      }
+
+      // 4. Vẽ gộp toàn bộ chấm tâm sáng bóng đèn trong 1 path duy nhất
+      if (highlightCoords && highlightCoords.length > 0) {
+        const hOffset = ledRadius * 0.22;
+        const hRadius = ledRadius * 0.34;
+        mainCtx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        mainCtx.beginPath();
+        for (let i = 0; i < highlightCoords.length; i += 2) {
+          const hx = highlightCoords[i] - hOffset;
+          const hy = highlightCoords[i + 1] - hOffset;
+          mainCtx.moveTo(hx + hRadius, hy);
+          mainCtx.arc(hx, hy, hRadius, 0, twoPi);
+        }
+        mainCtx.fill();
       }
     }
 
     // Vòng lặp hoạt ảnh chính 60fps
     function animate(now) {
-      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+      if (!isStarted) return;
+      if (document.hidden) {
+        lastFrameTime = now;
+        requestAnimationFrame(animate);
+        return;
+      }
+
+      const dt = Math.min(0.05, Math.max(0, (now - lastFrameTime) / 1000));
       lastFrameTime = now;
       const elapsed = (now - startTime) / 1000;
 
@@ -2094,13 +2169,17 @@
     let targetTiltY = 0;
     let currentTiltX = 0;
     let currentTiltY = 0;
+    let letterBokehRaf = null;
+    let letterTiltRaf = null;
+    let tiltEnabled = false;
+    let tiltEnableTimer = null;
 
     function resizeLetterBokeh() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       letterBokehW = window.innerWidth;
       letterBokehH = window.innerHeight;
-      letterBokehCanvas.width = letterBokehW * dpr;
-      letterBokehCanvas.height = letterBokehH * dpr;
+      letterBokehCanvas.width = Math.floor(letterBokehW * dpr);
+      letterBokehCanvas.height = Math.floor(letterBokehH * dpr);
       bokehCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       letterBokehParticles = [];
@@ -2138,66 +2217,78 @@
     }
 
     function renderLetterBokehLoop(now) {
-      if (isLetterOpen) {
-        bokehCtx.clearRect(0, 0, letterBokehW, letterBokehH);
-        const t = now * 0.001;
-
-        for (let i = 0; i < letterBokehParticles.length; i++) {
-          const p = letterBokehParticles[i];
-          p.x += p.vx + Math.sin(t + p.phase) * 0.12;
-          p.y += p.vy;
-          if (p.y < -10) {
-            p.y = letterBokehH + 10;
-            p.x = Math.random() * letterBokehW;
-          }
-          if (p.x < -10) p.x = letterBokehW + 10;
-          if (p.x > letterBokehW + 10) p.x = -10;
-
-          const alpha = 0.18 + 0.25 * Math.sin(t * 1.8 + p.phase);
-          bokehCtx.beginPath();
-          bokehCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          bokehCtx.fillStyle = `rgba(${p.color}, ${Math.max(0.05, alpha)})`;
-          bokehCtx.fill();
-        }
-
-        for (let i = letterBurstParticles.length - 1; i >= 0; i--) {
-          const bp = letterBurstParticles[i];
-          bp.x += bp.vx;
-          bp.y += bp.vy;
-          bp.vy += 0.05;
-          bp.vx *= 0.98;
-          bp.alpha -= bp.decay;
-          if (bp.alpha <= 0) {
-            letterBurstParticles.splice(i, 1);
-            continue;
-          }
-          bokehCtx.save();
-          bokehCtx.globalAlpha = bp.alpha;
-          bokehCtx.fillStyle = bp.color;
-          bokehCtx.beginPath();
-          bokehCtx.arc(bp.x, bp.y, bp.size, 0, Math.PI * 2);
-          bokehCtx.fill();
-          bokehCtx.restore();
-        }
+      if (!isLetterOpen) {
+        letterBokehRaf = null;
+        return;
       }
-      requestAnimationFrame(renderLetterBokehLoop);
+      bokehCtx.clearRect(0, 0, letterBokehW, letterBokehH);
+      const t = now * 0.001;
+
+      for (let i = 0; i < letterBokehParticles.length; i++) {
+        const p = letterBokehParticles[i];
+        p.x += p.vx + Math.sin(t + p.phase) * 0.12;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = letterBokehH + 10;
+          p.x = Math.random() * letterBokehW;
+        }
+        if (p.x < -10) p.x = letterBokehW + 10;
+        if (p.x > letterBokehW + 10) p.x = -10;
+
+        const alpha = 0.18 + 0.25 * Math.sin(t * 1.8 + p.phase);
+        bokehCtx.beginPath();
+        bokehCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bokehCtx.fillStyle = `rgba(${p.color}, ${Math.max(0.05, alpha)})`;
+        bokehCtx.fill();
+      }
+
+      for (let i = letterBurstParticles.length - 1; i >= 0; i--) {
+        const bp = letterBurstParticles[i];
+        bp.x += bp.vx;
+        bp.y += bp.vy;
+        bp.vy += 0.05;
+        bp.vx *= 0.98;
+        bp.alpha -= bp.decay;
+        if (bp.alpha <= 0) {
+          letterBurstParticles.splice(i, 1);
+          continue;
+        }
+        bokehCtx.save();
+        bokehCtx.globalAlpha = bp.alpha;
+        bokehCtx.fillStyle = bp.color;
+        bokehCtx.beginPath();
+        bokehCtx.arc(bp.x, bp.y, bp.size, 0, Math.PI * 2);
+        bokehCtx.fill();
+        bokehCtx.restore();
+      }
+
+      letterBokehRaf = requestAnimationFrame(renderLetterBokehLoop);
     }
 
     window.addEventListener('mousemove', (e) => {
-      if (!isLetterOpen) return;
+      if (!isLetterOpen || !tiltEnabled) return;
       const nx = (e.clientX / window.innerWidth) * 2 - 1;
       const ny = (e.clientY / window.innerHeight) * 2 - 1;
       targetTiltY = nx * 4.2;
       targetTiltX = -ny * 4.2;
     });
 
+    letterModal.addEventListener('mouseleave', () => {
+      targetTiltX = 0;
+      targetTiltY = 0;
+    });
+
     function updateLetterTiltLoop() {
-      if (isLetterOpen) {
+      if (!isLetterOpen) {
+        letterTiltRaf = null;
+        return;
+      }
+      if (tiltEnabled) {
         currentTiltX += (targetTiltX - currentTiltX) * 0.08;
         currentTiltY += (targetTiltY - currentTiltY) * 0.08;
         letterCard.style.transform = `translateY(0) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg) scale(1)`;
       }
-      requestAnimationFrame(updateLetterTiltLoop);
+      letterTiltRaf = requestAnimationFrame(updateLetterTiltLoop);
     }
 
     function clearLetterTimers() {
@@ -2324,16 +2415,56 @@
 
     function openLetterModal() {
       isLetterOpen = true;
+      tiltEnabled = false;
+      currentTiltX = 0;
+      currentTiltY = 0;
+      targetTiltX = 0;
+      targetTiltY = 0;
+      letterCard.classList.remove('tilting');
+      letterCard.style.transform = '';
+      if (tiltEnableTimer) clearTimeout(tiltEnableTimer);
+
       resizeLetterBokeh();
       letterModal.classList.add('open');
       spawnLetterBurst(window.innerWidth * 0.5, window.innerHeight * 0.5, 32);
       runLetterSequence();
+
+      if (!letterBokehRaf) {
+        letterBokehRaf = requestAnimationFrame(renderLetterBokehLoop);
+      }
+      if (!letterTiltRaf) {
+        letterTiltRaf = requestAnimationFrame(updateLetterTiltLoop);
+      }
+      // Chờ hiệu ứng mở thẻ 3D hoàn tất trước khi bật nghiêng theo chuột
+      tiltEnableTimer = setTimeout(() => {
+        if (isLetterOpen) {
+          letterCard.classList.add('tilting');
+          tiltEnabled = true;
+        }
+      }, 860);
     }
 
     function closeLetterModal() {
       isLetterOpen = false;
+      tiltEnabled = false;
+      if (tiltEnableTimer) {
+        clearTimeout(tiltEnableTimer);
+        tiltEnableTimer = null;
+      }
+      if (letterBokehRaf) {
+        cancelAnimationFrame(letterBokehRaf);
+        letterBokehRaf = null;
+      }
+      if (letterTiltRaf) {
+        cancelAnimationFrame(letterTiltRaf);
+        letterTiltRaf = null;
+      }
       clearLetterTimers();
+      letterCard.classList.remove('tilting');
+      letterCard.style.transform = '';
       letterModal.classList.remove('open');
+      currentTiltX = 0;
+      currentTiltY = 0;
       targetTiltX = 0;
       targetTiltY = 0;
     }
@@ -2360,6 +2491,12 @@
       }
     });
 
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isLetterOpen) {
+        closeLetterModal();
+      }
+    });
+
     window.addEventListener('resize', () => {
       if (isStarted) resizeLayout();
       if (isLetterOpen) resizeLetterBokeh();
@@ -2368,8 +2505,6 @@
     window.onload = function () {
       resizeLayout();
       resizeLetterBokeh();
-      requestAnimationFrame(renderLetterBokehLoop);
-      requestAnimationFrame(updateLetterTiltLoop);
     };
   </script>
 </body>
